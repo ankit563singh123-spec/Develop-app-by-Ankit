@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg-obsidian: #060b14;
+  --bg-panel: #0b1424;
+  --bg-elevated: #0e1a2e;
+  --border-steel: #1e4e79;
+  --accent-optic: #38bdf8;
+  --accent-crimson: #ef4444;
+  --accent-amber: #f59e0b;
+  --text-primary: #f1f5f9;
+}
+
+@layer base {
+  html {
+    background-color: #060b14;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #060b14;
+    background-image:
+      linear-gradient(to right, rgba(30, 78, 121, 0.13) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 78, 121, 0.13) 1px, transparent 1px);
+    background-size: 36px 36px;
+    background-attachment: fixed;
+    color: #f1f5f9;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e4e79 #060b14;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Command Console Chamfered Panels & Corner Brackets
+   ============================================================ */
+
+.sci-chamfer {
+  position: relative;
+  isolation: isolate;
+  background-color: #1e4e79;
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.sci-chamfer::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--sci-panel-bg, #0b1424);
+  box-shadow:
+    inset 0 0 22px rgba(30, 78, 121, 0.24),
+    inset 0 1px 0 rgba(56, 189, 248, 0.12);
+  clip-path: polygon(
+    9.4px 0,
+    calc(100% - 9.4px) 0,
+    100% 9.4px,
+    100% calc(100% - 9.4px),
+    calc(100% - 9.4px) 100%,
+    9.4px 100%,
+    0 calc(100% - 9.4px),
+    0 9.4px
+  );
+}
+
+.sci-chamfer-sm {
+  position: relative;
+  isolation: isolate;
+  background-color: #1e4e79;
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px),
+    0 6px
+  );
+}
+
+.sci-chamfer-sm::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--sci-panel-bg, #0d182b);
+  box-shadow: inset 0 0 12px rgba(30, 78, 121, 0.22);
+  clip-path: polygon(
+    5.4px 0,
+    calc(100% - 5.4px) 0,
+    100% 5.4px,
+    100% calc(100% - 5.4px),
+    calc(100% - 5.4px) 100%,
+    5.4px 100%,
+    0 calc(100% - 5.4px),
+    0 5.4px
+  );
+}
+
+.sci-chamfer-user {
+  --sci-panel-bg: #0f223d;
+  background-color: #256396;
+}
+
+.sci-chamfer-user::before {
+  box-shadow:
+    inset 0 0 20px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(56, 189, 248, 0.22);
+}
+
+.sci-chamfer-amber {
+  --sci-panel-bg: #151209;
+  background-color: rgba(245, 158, 11, 0.72);
+}
+
+.sci-chamfer-amber::before {
+  box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.18);
+}
+
+.sci-chamfer-red {
+  --sci-panel-bg: #190c12;
+  background-color: rgba(239, 68, 68, 0.72);
+}
+
+.sci-chamfer-red::before {
+  box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.18);
+}
+
+.sci-chamfer-composer {
+  --sci-panel-bg: #0b1424;
+  transition: background-color 150ms ease;
+}
+
+.sci-chamfer-composer:focus-within {
+  background-color: #38bdf8;
+}
+
+.sci-chamfer-btn-primary {
+  --sci-panel-bg: #dc2626;
+  background-color: #ef4444;
+  color: #f1f5f9;
+}
+
+.sci-chamfer-btn-primary::before {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.sci-chamfer-btn-primary:hover:not(:disabled) {
+  --sci-panel-bg: #ef4444;
+}
+
+/* Subtle L-shaped geometric corner brackets */
+.sci-brackets {
+  position: relative;
+}
+
+.sci-brackets::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background:
+    linear-gradient(#38bdf8, #38bdf8) 0 0 / 12px 1.5px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) 0 0 / 1.5px 12px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) 100% 0 / 12px 1.5px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) 100% 0 / 1.5px 12px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) 0 100% / 12px 1.5px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) 0 100% / 1.5px 12px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) 100% 100% / 12px 1.5px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) 100% 100% / 1.5px 12px no-repeat;
+  opacity: 0.65;
+}
+
+.sci-brackets-inset::after {
+  inset: 10px;
+  opacity: 0.45;
+}
+
+/* Thin horizontal signal bar — animates ONLY while bot thinks/speaks */
+@keyframes sci-signal-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+.sci-signal-beam {
+  animation: sci-signal-sweep 1.35s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sci-signal-beam {
+    animation: none;
+    transform: translateX(100%);
+  }
+}
+
+/* Surface palette alignment */
+.bg-\[\#0B0F17\] {
+  background-color: #060b14;
+}
+
+main.bg-\[\#0B0F17\],
+div.min-h-screen.bg-\[\#0B0F17\] {
+  background-color: transparent;
+}
+
+.bg-\[\#0E131D\],
+.bg-\[\#0E141F\] {
+  background-color: rgba(8, 15, 28, 0.96);
+}
+
+.bg-\[\#131A26\],
+.bg-\[\#131A26\]\/95 {
+  background-color: #0b1424;
+}
+
+.bg-\[\#1E293B\] {
+  background-color: #0f223d;
+}
+
+.bg-slate-800,
+.bg-slate-800\/80 {
+  background-color: #10233d;
+}
+
+.hover\:bg-slate-800:hover,
+.hover\:bg-slate-800\/80:hover,
+.hover\:bg-slate-700:hover {
+  background-color: #163156;
+}
+
+/* Steel blue border alignment */
+.border-slate-800,
+.border-slate-800\/80,
+.border-slate-800\/90 {
+  border-color: rgba(30, 78, 121, 0.65);
+}
+
+.border-slate-700,
+.border-slate-700\/80 {
+  border-color: #1e4e79;
+}
+
+.hover\:border-slate-700:hover {
+  border-color: #38bdf8;
+}
+
+.focus-within\:border-slate-500:focus-within {
+  border-color: #38bdf8;
+}
+
+/* High-contrast chat & UI text (#F1F5F9) */
+.text-slate-50,
+.text-slate-100,
+.text-slate-200 {
+  color: #f1f5f9;
+}
+
+/* Optic cyan accents (#38BDF8) */
+.text-blue-400,
+.text-sky-300 {
+  color: #38bdf8;
+}
+
+.bg-blue-600 {
+  background-color: #1e4e79;
+}
+
+.hover\:bg-blue-500:hover {
+  background-color: #38bdf8;
+  color: #060b14;
+}
+
+/* Autobot crimson accents (#EF4444) */
+.bg-red-600 {
+  background-color: #ef4444;
+}
+
+.hover\:bg-red-500:hover {
+  background-color: #f87171;
+}
+
+.text-red-400,
+.text-red-500 {
+  color: #ef4444;
+}
+
+.border-red-500,
+.focus\:border-red-500:focus {
+  border-color: #ef4444;
+}
+
+.decoration-red-500 {
+  text-decoration-color: #ef4444;
+}
+
+.border-red-800\/70,
+.border-red-900\/60,
+.border-red-900\/70 {
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.bg-red-950\/30,
+.bg-red-950\/40 {
+  background-color: rgba(239, 68, 68, 0.11);
+}
+
+.text-red-200,
+.text-red-300 {
+  color: #fecaca;
+}
+
+/* Matrix amber accents (#F59E0B) */
+.border-amber-800\/50 {
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+.bg-amber-950\/20 {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.text-amber-200 {
+  color: #fcd34d;
+}
+
+.bg-amber-600\/90 {
+  background-color: #f59e0b;
+}
+
+.hover\:bg-amber-500:hover {
+  background-color: #fbbf24;
+}
+
+.accent-red-600 {
+  accent-color: #ef4444;
+}

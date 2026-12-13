@@ -1,0 +1,6 @@
+{
+  "name": "Optimus Prime Hinglish Companion",
+  "description": "A heroic Hindi and Hinglish conversational AI companion with wake-word activation, voice input, voice playback, and an admin lock.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
